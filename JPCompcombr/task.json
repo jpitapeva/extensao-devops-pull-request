@@ -11,9 +11,9 @@
   ],
   "demands": [],
   "version": {
-    "Major": "34",
+    "Major": "35",
     "Minor": "0",
-    "Patch": "2"
+    "Patch": "0"
   },
   "minimumAgentVersion": "1.95.0",
   "instanceNameFormat": "JPCompcombr $(message)",
@@ -23,8 +23,32 @@
       "type": "string",
       "label": "Api key",
       "defaultValue": "",
-      "required": true,
-      "helpMarkDown": "Api key do Azure OpenAI."
+      "required": false,
+      "helpMarkDown": "Api key do Azure OpenAI. Opcional quando entra_tenant_id, entra_client_id e entra_client_secret forem informados."
+    },
+    {
+      "name": "entra_tenant_id",
+      "type": "string",
+      "label": "Entra Tenant ID",
+      "defaultValue": "",
+      "required": false,
+      "helpMarkDown": "Opcional. Com entra_client_id e entra_client_secret, a task obtem e renova o token do Entra ID automaticamente."
+    },
+    {
+      "name": "entra_client_id",
+      "type": "string",
+      "label": "Entra Client ID",
+      "defaultValue": "",
+      "required": false,
+      "helpMarkDown": "Opcional. Client ID do service principal."
+    },
+    {
+      "name": "entra_client_secret",
+      "type": "string",
+      "label": "Entra Client Secret",
+      "defaultValue": "",
+      "required": false,
+      "helpMarkDown": "Opcional. Client secret do service principal. Use uma variavel secreta, nunca texto puro."
     },
     {
       "name": "aoi_endpoint",

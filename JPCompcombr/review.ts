@@ -1,6 +1,7 @@
 import fetch from 'node-fetch';
 import * as https from 'https';
 import * as http from 'http';
+import { AuthHeaders } from './auth';
 
 export let consumeApi: string = 'Usage: Informação não disponível';
 export let model: string = '';
@@ -10,7 +11,7 @@ export async function reviewFile(
   gitDiff: string,
   fileName: string,
   agent: http.Agent | https.Agent,
-  apiKey: string,
+  getAuthHeaders: AuthHeaders,
   aoiEndpoint: string,
   tokenMax: string | undefined,
   temperature: string | undefined,
@@ -19,8 +20,7 @@ export async function reviewFile(
   model_name: string | undefined,
   agent_foundry_mode: boolean | undefined,
   agent_name: string | undefined,
-  agent_version: string | undefined,
-  authorization_token_entra_id: boolean | undefined   
+  agent_version: string | undefined
 ): Promise<string> {
   console.log(`Iniciando revisao do arquivo: ${fileName} ...`);
 
@@ -128,7 +128,7 @@ promptInstructions = instructions; // Store the final prompt with instructions f
           method: 'POST',
          
           headers: {             
-            ...(authorization_token_entra_id === true ? { 'Authorization': `Bearer ${apiKey}` } : { 'api-key': `${apiKey}` }),           
+            ...(await getAuthHeaders()),
             'Content-Type': 'application/json' 
           },
           body: JSON.stringify({
@@ -203,7 +203,7 @@ promptInstructions = instructions; // Store the final prompt with instructions f
         const requestFoundry = await fetch(aoiEndpoint, {
           method: 'POST',
           headers: {             
-            ...(authorization_token_entra_id === true ? { 'Authorization': `Bearer ${apiKey}` } : { 'api-key': `${apiKey}` }),           
+            ...(await getAuthHeaders()),
             'Content-Type': 'application/json' 
           },
           body: JSON.stringify({
@@ -240,6 +240,7 @@ promptInstructions = instructions; // Store the final prompt with instructions f
         }
       } catch (responseError: any) {
         console.log(`Resposta bruta da Foundry: ${JSON.stringify(responseFoundry)}`);
+        console.log(`Erro completo: ${responseError.message}`);
         console.log('##vso[task.complete result=Failed;]');
         return 'Erro ao comunicar com Microsoft Foundry, verificar todos os parametros de entrada e a configuracao do Azure OpenAI ou Microsoft Foundry.';
       }

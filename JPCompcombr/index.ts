@@ -6,10 +6,11 @@ import { addAiReviewLabels } from './pr-labels';
 import * as https from 'https';
 import * as http from 'http';
 import { Repository } from './repository';
+import { AuthHeaders, createAuthHeaders } from './auth';
 
 interface ReviewOptions {
   agent: http.Agent | https.Agent;
-  apiKey: string;
+  getAuthHeaders: AuthHeaders;
   aoiEndpoint: string;
   tokenMax: string | undefined;
   temperature: string | undefined;
@@ -19,7 +20,6 @@ interface ReviewOptions {
   agent_foundry_mode: boolean | undefined;
   agent_name: string | undefined;
   agent_version: string | undefined;
-  authorization_token_entra_id: boolean | undefined;
 }
 
 async function run() {
@@ -47,7 +47,7 @@ async function run() {
 
     const _repository = new Repository();
     const supportSelfSignedCertificate = tl.getBoolInput('support_self_signed_certificate');
-    const apiKey = tl.getInput('api_key', true);
+    const apiKey = tl.getInput('api_key', false);
     const aoiEndpoint = tl.getInput('aoi_endpoint', true);
     const tokenMax = tl.getInput('aoi_tokenMax', true);
     const temperature = tl.getInput('aoi_temperature', true);
@@ -68,10 +68,13 @@ async function run() {
     const authorization_token_entra_id = tl.getBoolInput('authorization_token_entra_id', true);
     const groupFiles = tl.getBoolInput('group_files', false) ?? true;
 
-    if (apiKey == undefined) {
-      tl.setResult(tl.TaskResult.Failed, 'No Api Key provided!');
-      return;
-    }
+    const getAuthHeaders = createAuthHeaders(
+      apiKey,
+      authorization_token_entra_id,
+      tl.getInput('entra_tenant_id', false),
+      tl.getInput('entra_client_id', false),
+      tl.getInput('entra_client_secret', false)
+    );
 
     if (aoiEndpoint == undefined) {
       tl.setResult(tl.TaskResult.Failed, 'No Endpoint AzureOpenAi provided!');
@@ -110,7 +113,7 @@ async function run() {
 
     const reviewOptions: ReviewOptions = {
       agent: Agent,
-      apiKey,
+      getAuthHeaders,
       aoiEndpoint,
       tokenMax,
       temperature,
@@ -119,8 +122,7 @@ async function run() {
       model_name,
       agent_foundry_mode,
       agent_name,
-      agent_version,
-      authorization_token_entra_id
+      agent_version
     };
 
     if (groupFiles) {
@@ -172,7 +174,7 @@ async function processGroupedReview(
     combinedDiff,
     'Grouped PR Review',
     options.agent,
-    options.apiKey,
+    options.getAuthHeaders,
     options.aoiEndpoint,
     options.tokenMax,
     options.temperature,
@@ -181,8 +183,7 @@ async function processGroupedReview(
     options.model_name,
     options.agent_foundry_mode,
     options.agent_name,
-    options.agent_version,
-    options.authorization_token_entra_id
+    options.agent_version
   );
 
   await publishReviewFeedbacks(reviewRaw, options.agent);
@@ -228,7 +229,7 @@ async function processLegacyReview(
       diff,
       fileToReview,
       options.agent,
-      options.apiKey,
+      options.getAuthHeaders,
       options.aoiEndpoint,
       options.tokenMax,
       options.temperature,
@@ -237,8 +238,7 @@ async function processLegacyReview(
       options.model_name,
       options.agent_foundry_mode,
       options.agent_name,
-      options.agent_version,
-      options.authorization_token_entra_id
+      options.agent_version
     );
 
     await publishReviewFeedbacks(reviewRaw, options.agent, fileToReview);
