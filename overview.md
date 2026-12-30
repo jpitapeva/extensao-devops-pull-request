@@ -75,9 +75,9 @@ jobs:
       prompt_view: Opcional. Informe true para habilitar a visualização do prompt. [default = false]
       authorization_token_entra_id: Propriedade de autenticação via EntraID. Informe 'true' para habilitar o valor informado na 'api_key' para autorização do Entra ID. [default: false] O token de autorização do Entra ID é uma funcionalidade opcional que, quando habilitada, permite autenticar solicitações usando o token de autorização do Entra ID."
       group_files: Propriedade de agrupamento de arquivos no Review. [default: true]
-      entra_tenant_id: Informe para renovar o token na task
-      entra_client_id: Informe para renovar o token na task
-      entra_client_secret: Informe para renovar o token na task
+      entra_tenant_id: Opcional. Com entra_tenant_id, entra_client_id e entra_client_secret, a task obtem e renova o token do Entra ID automaticamente. 
+      entra_client_id: Opcional. Com entra_tenant_id, entra_client_id e entra_client_secret, a task obtem e renova o token do Entra ID automaticamente.
+      entra_client_secret: Opcional. Com entra_tenant_id, entra_client_id e entra_client_secret, a task obtem e renova o token do Entra ID automaticamente.
 ```
 
 ---
