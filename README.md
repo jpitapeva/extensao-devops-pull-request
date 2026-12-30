@@ -50,6 +50,8 @@ Adicione uma secao de checkout com persistCredentials definido como true.
 - Versão 32: disponibilizamos a integracao com agents do Microsoft Foundry.
 - Versão 33: adicionamos a propriedade de autenticação via EntraID. Informe 'true' para habilitar o uso do token de autorização do Entra ID. [default: false] O token de autorização do Entra ID é uma funcionalidade opcional que, quando habilitada, permite autenticar solicitações usando o token de autorização do Entra ID."
 - Versão 34: adicionamos a propriedade de agrupamento de arquivos no Review. Informe 'true' para agrupar os arquivos alterados do PR em uma única análise consistente, fornecendo os caminhos relativos ao modelo. [default: true]
+- Versão 35: adicionamos a renovação automática do token do Entra ID na task, para isso informe os 3 parametros [entra_tenant_id], [entra_client_id] e [entra_client_secret]
+
 
 ---
 
@@ -84,6 +86,9 @@ jobs:
       prompt_view: Opcional. Informe true para habilitar a visualização do prompt. [default = false]
       authorization_token_entra_id: Propriedade de autenticação via EntraID. Informe 'true' para habilitar o valor informado na 'api_key' para autorização do Entra ID. [default: false] O token de autorização do Entra ID é uma funcionalidade opcional que, quando habilitada, permite autenticar solicitações usando o token de autorização do Entra ID."
       group_files: Propriedade de agrupamento de arquivos no Review. [default: true]
+      entra_tenant_id: Informe para renovar o token na task
+      entra_client_id: Informe para renovar o token na task
+      entra_client_secret: Informe para renovar o token na task
 ```
 
 ---
