@@ -67,10 +67,10 @@ jobs:
   - checkout: self
     persistCredentials: true
 
-  - task: JPCompcombr@34
+  - task: JPCompcombr@35
     displayName: GPTPullRequestReview
     inputs:
-      api_key: 'api-key'
+      api_key: 'Api key do Azure OpenAI. Opcional quando entra_tenant_id, entra_client_id e entra_client_secret forem informados.'
       aoi_endpoint: 'https://{XXXXXXXX}.azure.com/openai/deployments/{MODEL_NAME}/chat/completions?api-version={API_VERSION} OU https://XXXXX.openai.azure.com/openai/v1/chat/completions OU PARA MODO AGENT https://XXXXXX.services.ai.azure.com/api/projects/XXXXXX/openai/v1/responses'
       aoi_tokenMax: 1000
       aoi_temperature: 1 
